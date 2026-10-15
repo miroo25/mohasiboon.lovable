@@ -1,5 +1,6 @@
-import { BarChart3, ReceiptText, TrendingUp, Globe2, Bot, GraduationCap } from 'lucide-react';
-export const articles = [
+import { BarChart3, ReceiptText, TrendingUp, Globe2, Bot, GraduationCap, type LucideIcon } from 'lucide-react';
+export type Article = { id: string; title: string; category: string; tone: string; icon: LucideIcon; description: string; author: string; initials: string; minutes: number; image?: string };
+export const articles: Article[] = [
  { id: 'ifrs-17', title: 'دليل شامل لتطبيق معيار IFRS 17', category: 'معايير محاسبية', tone: 'blue', icon: BarChart3, description: 'كل ما تحتاج معرفته عن معيار عقود التأمين، من المفاهيم الأساسية إلى التطبيق العملي.', author: 'أحمد العتيبي', initials: 'أ ع', minutes: 8 },
  { id: 'vat', title: 'المعالجة المحاسبية لضريبة القيمة المضافة', category: 'الضرائب', tone: 'green', icon: ReceiptText, description: 'دليل عملي للمعالجة المحاسبية الصحيحة للضريبة والامتثال للإقرارات الضريبية.', author: 'سارة القحطاني', initials: 'س ق', minutes: 6 },
  { id: 'kpis', title: 'مؤشرات الأداء المالي الرئيسية KPIs', category: 'تحليل مالي', tone: 'warm', icon: TrendingUp, description: 'كيف تقرأ الأرقام بذكاء؟ أهم المؤشرات المالية لتقييم أداء الشركات واتخاذ القرارات.', author: 'محمد الدوسري', initials: 'م د', minutes: 7 },
@@ -7,7 +8,6 @@ export const articles = [
  { id: 'accounting-ai', title: 'الذكاء الاصطناعي في المحاسبة والمراجعة', category: 'تكنولوجيا', tone: 'green', icon: Bot, description: 'نظرة على مستقبل المهنة وكيف تعزز التقنيات الحديثة دقة وكفاءة العمل المحاسبي.', author: 'نورة الحربي', initials: 'ن ح', minutes: 5 },
  { id: 'career', title: 'المسار المهني للمحاسب: من المبتدئ للخبير', category: 'تطوير مهني', tone: 'warm', icon: GraduationCap, description: 'خارطة طريق لتطوير مهاراتك، واختيار الشهادات المهنية، وبناء مستقبل مهني واعد.', author: 'خالد الزهراني', initials: 'خ ز', minutes: 6 },
 ];
-export type Article = typeof articles[number];
 export const categories = ['الكل', 'معايير محاسبية', 'الضرائب', 'تحليل مالي', 'تكنولوجيا', 'تطوير مهني'];
 export const jobs = [
  {
@@ -217,11 +217,14 @@ const uniqueValues = (values: string[]) => [ALL_FILTERS, ...Array.from(new Set(v
 export const jobLocations = uniqueValues(jobs.map(j => j.location));
 export const jobRoles = uniqueValues(jobs.map(j => j.role));
 export const jobTypes = uniqueValues(jobs.map(j => j.employmentType));
-export function filterJobs(filters: JobFilters) {
- return jobs.filter(j => (filters.location === ALL_FILTERS || j.location === filters.location) && (filters.role === ALL_FILTERS || j.role === filters.role) && (filters.type === ALL_FILTERS || j.employmentType === filters.type));
+export function jobOptions(list: Job[]) {
+ return { locations: uniqueValues(list.map(j => j.location)), roles: uniqueValues(list.map(j => j.role)), types: uniqueValues(list.map(j => j.employmentType)) };
 }
-export const getJob = (id: string) => jobs.find(j => String(j.id) === id);
-export const relatedJobs = (job: Job) => jobs.filter(j => j.id !== job.id && (j.role === job.role || j.location === job.location)).slice(0, 3);
+export function filterJobs(filters: JobFilters, list: Job[] = jobs) {
+ return list.filter(j => (filters.location === ALL_FILTERS || j.location === filters.location) && (filters.role === ALL_FILTERS || j.role === filters.role) && (filters.type === ALL_FILTERS || j.employmentType === filters.type));
+}
+export const getJob = (id: string, list: Job[] = jobs) => list.find(j => String(j.id) === id);
+export const relatedJobs = (job: Job, list: Job[] = jobs) => list.filter(j => j.id !== job.id && (j.role === job.role || j.location === job.location)).slice(0, 3);
 export const applicationSteps = [
  'راجع وصف الوظيفة والمؤهلات وتأكد أن خبرتك تتوافق مع المتطلبات الأساسية.',
  'جهّز المستندات المطلوبة في ملف PDF واحد، واكتب اسم الوظيفة ورقمها في عنوان الرسالة.',
@@ -230,4 +233,9 @@ export const applicationSteps = [
 ];
 export function pageHead(title: string, description: string) {
  return { meta: [{ title: `${title} | محاسبون` }, { name: 'description', content: description }, { property: 'og:title', content: `${title} | محاسبون` }, { property: 'og:description', content: description }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }] };
+}
+
+export type JobRow = { id: number; title: string; company: string; location: string; role: string; employment_type: string; experience: string; tags: string[]; details: string; description: string[]; responsibilities: string[]; qualifications: string[]; apply_docs: string[]; apply_email: string };
+export function jobFromRow(r: JobRow): Job {
+ return { id: r.id, title: r.title, company: r.company, location: r.location, role: r.role, employmentType: r.employment_type, experience: r.experience, tags: r.tags, details: r.details, description: r.description, responsibilities: r.responsibilities, qualifications: r.qualifications, applyDocs: r.apply_docs, applyEmail: r.apply_email };
 }
