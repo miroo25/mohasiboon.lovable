@@ -246,7 +246,7 @@ button, input, select { font: inherit; }
 .step-list li::before { content: counter(step); position: absolute; inset-inline-start: 0; top: 7px; width: 26px; height: 26px; border-radius: 50%; background: var(--brand-soft); color: var(--primary); font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
 .apply-block { background: var(--muted); border: 1px solid var(--border); border-radius: 8px; padding: 22px; }
 .apply-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); }
-.apply-email { display: block; font-size: 14px; font-weight: 600; color: var(--primary); }
+.apply-email { display: block; font-size: 14px; font-weight: 600; color: var(--primary); user-select: all; cursor: text; }
 .apply-note { margin-top: 14px; font-size: 11px; line-height: 20px; color: var(--muted-foreground); }
 .job-detail-aside { position: sticky; top: 96px; }
 .apply-card { border: 1px solid var(--border); background: var(--card); border-radius: 8px; padding: 20px; box-shadow: var(--shadow-soft); }

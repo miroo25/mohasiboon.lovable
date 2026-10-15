@@ -228,7 +228,6 @@ export const applicationSteps = [
  'أرسل طلبك إلى بريد التقديم الموضح أدناه خلال عشرة أيام من تاريخ النشر.',
  'تُراجع الطلبات أولًا بأول، ويُسرد المرشحون المختارون لمقابلة فنية ثم مقابلة مع مدير الإدارة.',
 ];
-export const applyHref = (job: Job) => `mailto:${job.applyEmail}?subject=${encodeURIComponent(`التقديم على وظيفة ${job.title} — رقم ${job.id}`)}`;
 export function pageHead(title: string, description: string) {
  return { meta: [{ title: `${title} | محاسبون` }, { name: 'description', content: description }, { property: 'og:title', content: `${title} | محاسبون` }, { property: 'og:description', content: description }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }] };
 }
