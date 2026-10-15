@@ -108,14 +108,14 @@ function JobsAdmin() {
 
   async function togglePublished(job: JobDbRow) {
     const { error } = await supabase.from('jobs').update({ published: !job.published }).eq('id', job.id);
-    if (error) return toast.error('تعذّر تحديث الوظيفة');
+    if (error) { toast.error('تعذّر تحديث الوظيفة'); return; }
     toast.success(job.published ? 'أُخفيت الوظيفة من الموقع' : 'نُشرت الوظيفة');
     refresh();
   }
   async function remove(job: JobDbRow) {
     if (!window.confirm(`حذف وظيفة «${job.title}» نهائيًا؟`)) return;
     const { error } = await supabase.from('jobs').delete().eq('id', job.id);
-    if (error) return toast.error('تعذّر حذف الوظيفة');
+    if (error) { toast.error('تعذّر حذف الوظيفة'); return; }
     toast.success('حُذفت الوظيفة');
     refresh();
   }
@@ -175,7 +175,7 @@ function JobForm({ initial, onDone }: { initial: JobDraft; onDone: () => void })
     };
     const { error } = initial.id ? await supabase.from('jobs').update(row).eq('id', initial.id) : await supabase.from('jobs').insert(row);
     setBusy(false);
-    if (error) return toast.error('تعذّر حفظ الوظيفة');
+    if (error) { toast.error('تعذّر حفظ الوظيفة'); return; }
     toast.success('حُفظت الوظيفة');
     onDone();
   }
@@ -269,7 +269,7 @@ function ContentAdmin() {
     const rows = contentFields.map(f => ({ key: f.key, value: values[f.key] ?? '' }));
     const { error } = await supabase.from('site_content').upsert(rows);
     setBusy(false);
-    if (error) return toast.error('تعذّر حفظ النصوص');
+    if (error) { toast.error('تعذّر حفظ النصوص'); return; }
     toast.success('حُفظت النصوص وظهرت في الموقع');
     queryClient.invalidateQueries({ queryKey: ['site-content'] });
     queryClient.invalidateQueries({ queryKey: ['admin', 'content'] });
@@ -316,10 +316,10 @@ function TeamAdmin({ selfId }: { selfId: string }) {
 
   async function setRole(userId: string, role: 'none' | Role) {
     const del = await supabase.from('user_roles').delete().eq('user_id', userId);
-    if (del.error) return toast.error('تعذّر تغيير الصلاحية');
+    if (del.error) { toast.error('تعذّر تغيير الصلاحية'); return; }
     if (role !== 'none') {
       const ins = await supabase.from('user_roles').insert({ user_id: userId, role });
-      if (ins.error) return toast.error('تعذّر تغيير الصلاحية');
+      if (ins.error) { toast.error('تعذّر تغيير الصلاحية'); return; }
     }
     toast.success('تم تحديث الصلاحية');
     queryClient.invalidateQueries({ queryKey: ['admin', 'team'] });

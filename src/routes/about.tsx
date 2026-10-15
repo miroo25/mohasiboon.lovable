@@ -16,7 +16,7 @@ function About() {
       <section className="section page-container">
         <div className="reading-content">
           {blocks.map((block, i) => {
-            const [first, ...rest] = block.split('\n');
+            const [first = '', ...rest] = block.split('\n');
             if (first.startsWith('## ')) return <div key={i}><h2>{first.slice(3)}</h2>{rest.length > 0 && <p className="whitespace-pre-line">{rest.join('\n')}</p>}</div>;
             return <p key={i} className="whitespace-pre-line">{block}</p>;
           })}
