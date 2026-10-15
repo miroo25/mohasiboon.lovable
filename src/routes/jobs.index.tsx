@@ -19,7 +19,7 @@ export const Route = createFileRoute('/jobs/')({
 
 function Jobs() {
   const { location, role, type } = Route.useSearch();
-  const navigate = useNavigate({ from: '/jobs' });
+  const navigate = useNavigate({ from: '/jobs/' });
   const filters: JobFilters = {
     location: location || defaultJobFilters.location,
     role: role || defaultJobFilters.role,
