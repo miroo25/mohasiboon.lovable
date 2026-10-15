@@ -282,3 +282,15 @@ button, input, select { font: inherit; }
  .apply-fact dt { min-width: 76px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+/* Admin & WordPress content */
+.admin-panel { border: 1px solid var(--border); border-radius: 16px; background: var(--card); padding: 22px; }
+.admin-auth-card { max-width: 420px; margin-inline: auto; border: 1px solid var(--border); border-radius: 18px; background: var(--card); padding: 28px; box-shadow: 0 20px 50px -30px color-mix(in oklab, var(--foreground) 30%, transparent); }
+.wp-content { color: var(--muted-foreground); }
+.wp-content h2, .wp-content h3 { color: var(--foreground); font-weight: 600; margin-block: 28px 10px; }
+.wp-content h2 { font-size: 24px; } .wp-content h3 { font-size: 20px; }
+.wp-content p, .wp-content ul, .wp-content ol { margin-bottom: 18px; }
+.wp-content ul { list-style: disc; padding-inline-start: 22px; } .wp-content ol { list-style: decimal; padding-inline-start: 22px; }
+.wp-content a { color: var(--primary); text-decoration: underline; }
+.wp-content img { max-width: 100%; height: auto; border-radius: 12px; }
+.wp-content blockquote { border-inline-start: 3px solid var(--primary); padding-inline-start: 16px; }
