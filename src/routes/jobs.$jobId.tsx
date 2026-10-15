@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound, useRouter, type ErrorComponentProps } from '@tanstack/react-router';
-import { AlertTriangle, ArrowRight, BriefcaseBusiness, Building2, CheckCircle2, ClipboardList, Clock3, FileText, Mail, MapPin, SearchX, Send } from 'lucide-react';
+import { AlertTriangle, ArrowRight, BriefcaseBusiness, Building2, CheckCircle2, ClipboardList, Clock3, FileText, Mail, MapPin, SearchX, Send, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { JobRow } from '@/components/portal';
 import { applicationSteps, applyHref, getJob, pageHead, relatedJobs } from '@/lib/portal-data';
@@ -87,7 +87,7 @@ function JobDetail() {
             <dl>
               {facts.map(f => <div key={f.label} className="apply-fact"><f.icon size={15}/><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
             </dl>
-            <Button asChild className="mt-4 w-full"><a href={applyHref(job)}>تقديم الطلب<Send size={16}/></a></Button>
+            <Button asChild className="mt-4 w-full"><a href={applyHref(job)}>تقديم الطلب<Send size={16}/></a></Button><Button asChild variant="outline" className="mt-2 w-full"><Link to="/cv-match" search={{ job: String(job.id) }}><Sparkles size={16}/>حلّل ملاءمة سيرتك</Link></Button>
             <p className="mt-3 text-[11px] leading-5 text-muted-foreground">اكتب رقم الوظيفة <strong className="text-primary">{job.id}</strong> في عنوان الرسالة حتى يمكن تتبع طلبك.</p>
           </div>
         </aside>
