@@ -39,7 +39,6 @@ function Jobs() {
       <PageBand title="فرص تليق بطموحك" subtitle="خطوتك التالية في عالم المحاسبة والمالية تبدأ هنا."/>
       <section className="section page-container">
         <JobBrowser filters={filters} onFiltersChange={setFilters}/>
-        <p className="mt-5 text-xs text-muted-foreground">هذه الوظائف محتوى تجريبي وليست إعلانات توظيف موثقة.</p>
       </section>
     </>
   );
