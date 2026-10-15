@@ -1,5 +1,5 @@
 # Mohasiboon
-- [ ] Recreate the Arabic platform with a modern visual system.
-- [ ] Add article browsing, search, reading, and session bookmarks.
-- [ ] Add job browsing and details.
-- [ ] Verify navigation and interactions.
+- [x] Recreate the Arabic platform with a modern visual system.
+- [x] Add article browsing, search, reading, and session bookmarks.
+- [x] Add job browsing and details.
+- [x] Verify navigation and interactions.
