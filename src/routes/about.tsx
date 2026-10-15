@@ -1,0 +1,7 @@
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { ArrowLeft } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { PageBand, Stats } from '@/components/portal';
+import { pageHead } from '@/lib/portal-data';
+export const Route = createFileRoute('/about')({ head: () => pageHead('عن محاسبون', 'محاسبون منصة عربية للمعرفة المحاسبية والتطور المهني.'), component: About });
+function About() { return <><PageBand title="محاسبون. معرفة تُلهم، مسيرة تتطور." subtitle="مساحة عربية للمعرفة المحاسبية والطموح المهني."/><section className="section page-container"><div className="reading-content"><h2>المعرفة أساس كل خطوة ناجحة</h2><p>نؤمن بأن المحاسبة أكثر من أرقام. إنها فهم للأعمال، وقراءة للمستقبل، وأداة لاتخاذ قرارات أفضل. تجمع محاسبون المقالات المتخصصة والموضوعات العملية في مساحة واضحة ومتاحة.</p><h2>من المعرفة إلى الفرصة</h2><p>من المعايير الدولية والضرائب إلى التحليل المالي والتكنولوجيا، نركز على الموضوعات التي تهم المحاسب في مسيرته. وتفتح مساحة الوظائف نافذة على الخطوات المهنية المقبلة.</p><p>النسخة الحالية تعرض محتوى تجريبيًا للتصفح. المحتوى تعليمي ولا يغني عن الرجوع إلى المصادر الرسمية أو الاستشارة المهنية.</p><Button asChild><Link to="/articles">استكشف المقالات<ArrowLeft/></Link></Button></div></section><Stats/></>; }
