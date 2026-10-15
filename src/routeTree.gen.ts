@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ArticlesRouteImport } from './routes/articles'
+import { Route as DebugSelectRouteImport } from './routes/debug-select'
 import { Route as JobsRouteImport } from './routes/jobs'
 import { Route as SavedRouteImport } from './routes/saved'
 import { Route as ArticlesIndexRouteImport } from './routes/articles.index'
@@ -32,6 +33,11 @@ const AboutRoute = AboutRouteImport.update({
 const ArticlesRoute = ArticlesRouteImport.update({
   id: '/articles',
   path: '/articles',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DebugSelectRoute = DebugSelectRouteImport.update({
+  id: '/debug-select',
+  path: '/debug-select',
   getParentRoute: () => rootRouteImport,
 } as any)
 const JobsRoute = JobsRouteImport.update({
@@ -69,6 +75,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/articles': typeof ArticlesRouteWithChildren
+  '/debug-select': typeof DebugSelectRoute
   '/jobs': typeof JobsRouteWithChildren
   '/saved': typeof SavedRoute
   '/articles/$slug': typeof ArticlesSlugRoute
@@ -79,6 +86,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/debug-select': typeof DebugSelectRoute
   '/saved': typeof SavedRoute
   '/articles/$slug': typeof ArticlesSlugRoute
   '/jobs/$jobId': typeof JobsJobIdRoute
@@ -90,6 +98,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/articles': typeof ArticlesRouteWithChildren
+  '/debug-select': typeof DebugSelectRoute
   '/jobs': typeof JobsRouteWithChildren
   '/saved': typeof SavedRoute
   '/articles/$slug': typeof ArticlesSlugRoute
@@ -103,6 +112,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/articles'
+    | '/debug-select'
     | '/jobs'
     | '/saved'
     | '/articles/$slug'
@@ -113,6 +123,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/debug-select'
     | '/saved'
     | '/articles/$slug'
     | '/jobs/$jobId'
@@ -123,6 +134,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/articles'
+    | '/debug-select'
     | '/jobs'
     | '/saved'
     | '/articles/$slug'
@@ -135,6 +147,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   ArticlesRoute: typeof ArticlesRouteWithChildren
+  DebugSelectRoute: typeof DebugSelectRoute
   JobsRoute: typeof JobsRouteWithChildren
   SavedRoute: typeof SavedRoute
 }
@@ -160,6 +173,13 @@ declare module '@tanstack/react-router' {
       path: '/articles'
       fullPath: '/articles'
       preLoaderRoute: typeof ArticlesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/debug-select': {
+      id: '/debug-select'
+      path: '/debug-select'
+      fullPath: '/debug-select'
+      preLoaderRoute: typeof DebugSelectRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/jobs': {
@@ -237,6 +257,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   ArticlesRoute: ArticlesRouteWithChildren,
+  DebugSelectRoute: DebugSelectRoute,
   JobsRoute: JobsRouteWithChildren,
   SavedRoute: SavedRoute,
 }
