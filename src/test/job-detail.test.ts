@@ -25,7 +25,7 @@ describe("Job detail content", () => {
   });
 
   it("builds an apply link that carries the job title and number in the subject", () => {
-    const href = applyHref(jobs[0]);
+    const href = applyHref(getJob("1")!);
     expect(href.startsWith("mailto:careers@albtakar.example?subject=")).toBe(true);
     expect(decodeURIComponent(href)).toContain("التقديم على وظيفة محاسب مالي أول — رقم 1");
   });
