@@ -4,10 +4,11 @@ import { AlertTriangle, ArrowRight, BriefcaseBusiness, Building2, Check, CheckCi
 import { Button } from '@/components/ui/button';
 import { JobRow } from '@/components/portal';
 import { applicationSteps, getJob, pageHead, relatedJobs } from '@/lib/portal-data';
+import { jobsQuery, useJobs } from '@/lib/site-queries';
 
 export const Route = createFileRoute('/jobs/$jobId')({
-  loader: ({ params }) => {
-    const job = getJob(params.jobId);
+  loader: async ({ params, context }) => {
+    const job = getJob(params.jobId, await context.queryClient.ensureQueryData(jobsQuery));
     if (!job) throw notFound();
     return job;
   },
@@ -22,7 +23,7 @@ export const Route = createFileRoute('/jobs/$jobId')({
 
 function JobDetail() {
   const job = Route.useLoaderData();
-  const related = relatedJobs(job);
+  const related = relatedJobs(job, useJobs());
   const facts = [
     { icon: Building2, label: 'جهة العمل', value: job.company },
     { icon: MapPin, label: 'الموقع', value: `${job.location}، السعودية` },

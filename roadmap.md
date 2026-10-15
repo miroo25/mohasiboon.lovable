@@ -5,4 +5,4 @@
 - [x] Add job filters for location, role, and employment type.
 - [x] Add a detail page for each job with full description, qualifications, and how to apply.
 
-- [x] Verify navigation and interactions.
+- [x] Verify navigation and interactions.- [x] Connect articles to WordPress.com and add an admin panel for jobs, page text, and admins.
