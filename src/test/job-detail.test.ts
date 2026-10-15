@@ -5,7 +5,7 @@ import { applicationSteps, applyHref, getJob, jobs, relatedJobs } from "@/lib/po
 describe("Job detail content", () => {
   it("finds a job by its id and returns undefined for a missing one", () => {
     expect(getJob("1")?.title).toBe("محاسب مالي أول");
-    expect(getJob("9")).?.toBeUndefined();
+    expect(getJob("99")).toBeUndefined();
   });
 
   it("gives every job a full description, responsibilities, qualifications and application docs", () => {
