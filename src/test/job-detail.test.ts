@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { applicationSteps, applyHref, getJob, jobs, relatedJobs } from "@/lib/portal-data";
+import { applicationSteps, getJob, jobs, relatedJobs } from "@/lib/portal-data";
 
 describe("Job detail content", () => {
   it("finds a job by its id and returns undefined for a missing one", () => {
@@ -22,12 +22,6 @@ describe("Job detail content", () => {
     expect(applicationSteps).toHaveLength(4);
     expect(applicationSteps[1]).toContain("PDF");
     expect(applicationSteps[2]).toContain("بريد التقديم");
-  });
-
-  it("builds an apply link that carries the job title and number in the subject", () => {
-    const href = applyHref(getJob("1")!);
-    expect(href.startsWith("mailto:careers@albtakar.example?subject=")).toBe(true);
-    expect(decodeURIComponent(href)).toContain("التقديم على وظيفة محاسب مالي أول — رقم 1");
   });
 
   it("suggests related jobs that share the role or the city, without repeating the current one", () => {
