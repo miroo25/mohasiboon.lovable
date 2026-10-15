@@ -25,15 +25,17 @@ function Jobs() {
     role: role || defaultJobFilters.role,
     type: type || defaultJobFilters.type,
   };
-  const setFilters = (next: JobFilters) =>
-    navigate({
-      search: {
-        location: next.location === ALL_FILTERS ? '' : next.location,
-        role: next.role === ALL_FILTERS ? '' : next.role,
-        type: next.type === ALL_FILTERS ? '' : next.type,
-      },
-      replace: true,
-    });
+  const setFilters = (next: JobFilters) => {
+    const search = {
+      location: next.location === ALL_FILTERS ? '' : next.location,
+      role: next.role === ALL_FILTERS ? '' : next.role,
+      type: next.type === ALL_FILTERS ? '' : next.type,
+    };
+    console.log('[jobs] setFilters', JSON.stringify(next), JSON.stringify(search));
+    navigate({ search, replace: true })
+      .then(() => console.log('[jobs] navigate resolved', window.location.search))
+      .catch(e => console.log('[jobs] navigate rejected', String(e)));
+  };
   return (
     <>
       <PageBand title="فرص تليق بطموحك" subtitle="خطوتك التالية في عالم المحاسبة والمالية تبدأ هنا."/>
