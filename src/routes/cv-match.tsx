@@ -17,7 +17,7 @@ export const Route = createFileRoute('/cv-match')({
 
 function CvMatch() {
   const { job } = Route.useSearch();
-  const [jobId, setJobId] = useState(job || String(jobs[0].id));
+  const [jobId, setJobId] = useState(job || String(jobs[0]?.id ?? 1));
   const [cv, setCv] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
