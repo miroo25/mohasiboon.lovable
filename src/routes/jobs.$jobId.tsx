@@ -75,7 +75,7 @@ function JobDetail() {
                 <Mail size={18} className="text-primary"/>
                 <span><span className="block text-[11px] text-muted-foreground">بريد التقديم</span><a dir="ltr" className="apply-email" href={applyHref(job)}>{job.applyEmail}</a></span>
               </span>
-              <Button asChild><a href={applyHref(job)}>تقديم الطلب<Sender/></a></Button>
+              <Button asChild><a href={applyHref(job)}>تقديم الطلب<Send/></a></Button>
             </div>
             <p className="apply-note">وظيفة من المحتوى التجريبي للمنصة؛ بريد التقديم أعلاه للتوضيح ولا يستقبل طلبات حقيقية.</p>
           </section>
