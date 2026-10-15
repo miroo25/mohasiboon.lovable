@@ -1,8 +1,9 @@
+import { useState } from 'react';
 import { createFileRoute, Link, notFound, useRouter, type ErrorComponentProps } from '@tanstack/react-router';
-import { AlertTriangle, ArrowRight, BriefcaseBusiness, Building2, CheckCircle2, ClipboardList, Clock3, FileText, Mail, MapPin, SearchX, Send } from 'lucide-react';
+import { AlertTriangle, ArrowRight, BriefcaseBusiness, Building2, Check, CheckCircle2, ClipboardList, Clock3, Copy, FileText, Mail, MapPin, SearchX } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { JobRow } from '@/components/portal';
-import { applicationSteps, applyHref, getJob, pageHead, relatedJobs } from '@/lib/portal-data';
+import { applicationSteps, getJob, pageHead, relatedJobs } from '@/lib/portal-data';
 
 export const Route = createFileRoute('/jobs/$jobId')({
   loader: ({ params }) => {
@@ -73,9 +74,9 @@ function JobDetail() {
             <div className="apply-cta">
               <span className="flex items-center gap-3">
                 <Mail size={18} className="text-primary"/>
-                <span><span className="block text-[11px] text-muted-foreground">بريد التقديم</span><a dir="ltr" className="apply-email" href={applyHref(job)}>{job.applyEmail}</a></span>
+                <span><span className="block text-[11px] text-muted-foreground">بريد التقديم</span><span dir="ltr" className="apply-email">{job.applyEmail}</span></span>
               </span>
-              <Button asChild><a href={applyHref(job)}>تقديم الطلب<Send/></a></Button>
+              <CopyEmailButton email={job.applyEmail}/>
             </div>
             <p className="apply-note">وظيفة من المحتوى التجريبي للمنصة؛ بريد التقديم أعلاه للتوضيح ولا يستقبل طلبات حقيقية.</p>
           </section>
@@ -87,7 +88,7 @@ function JobDetail() {
             <dl>
               {facts.map(f => <div key={f.label} className="apply-fact"><f.icon size={15}/><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
             </dl>
-            <Button asChild className="mt-4 w-full"><a href={applyHref(job)}>تقديم الطلب<Send size={16}/></a></Button>
+            <CopyEmailButton email={job.applyEmail} className="mt-4 w-full"/>
             <p className="mt-3 text-[11px] leading-5 text-muted-foreground">اكتب رقم الوظيفة <strong className="text-primary">{job.id}</strong> في عنوان الرسالة حتى يمكن تتبع طلبك.</p>
           </div>
         </aside>
@@ -100,6 +101,46 @@ function JobDetail() {
         </section>
       )}
     </>
+  );
+}
+
+function CopyEmailButton({ email, className = '' }: { email: string; className?: string }) {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    let ok = false;
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(email);
+        ok = true;
+      }
+    } catch {
+      ok = false;
+    }
+    if (!ok) {
+      try {
+        const field = document.createElement('textarea');
+        field.value = email;
+        field.setAttribute('readonly', '');
+        field.style.position = 'fixed';
+        field.style.insetInlineStart = '-9999px';
+        document.body.appendChild(field);
+        field.select();
+        ok = document.execCommand('copy');
+        document.body.removeChild(field);
+      } catch {
+        ok = false;
+      }
+    }
+    if (ok) {
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2200);
+    }
+  };
+  return (
+    <Button type="button" variant={copied ? 'outline' : 'default'} className={className} onClick={copy}>
+      {copied ? <Check size={16}/> : <Copy size={16}/>}
+      {copied ? 'تم نسخ البريد' : 'نسخ البريد'}
+    </Button>
   );
 }
 
