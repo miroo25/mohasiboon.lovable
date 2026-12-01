@@ -14,6 +14,7 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ArticlesRouteImport } from './routes/articles'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as CareersRouteImport } from './routes/careers'
 import { Route as JobsRouteImport } from './routes/jobs'
 import { Route as SavedRouteImport } from './routes/saved'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
@@ -44,6 +45,11 @@ const ArticlesRoute = ArticlesRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CareersRoute = CareersRouteImport.update({
+  id: '/careers',
+  path: '/careers',
   getParentRoute: () => rootRouteImport,
 } as any)
 const JobsRoute = JobsRouteImport.update({
@@ -87,6 +93,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/articles': typeof ArticlesRouteWithChildren
   '/auth': typeof AuthRoute
+  '/careers': typeof CareersRoute
   '/jobs': typeof JobsRouteWithChildren
   '/saved': typeof SavedRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -99,6 +106,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
+  '/careers': typeof CareersRoute
   '/saved': typeof SavedRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/articles/$slug': typeof ArticlesSlugRoute
@@ -113,6 +121,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/articles': typeof ArticlesRouteWithChildren
   '/auth': typeof AuthRoute
+  '/careers': typeof CareersRoute
   '/jobs': typeof JobsRouteWithChildren
   '/saved': typeof SavedRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
@@ -128,6 +137,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/articles'
     | '/auth'
+    | '/careers'
     | '/jobs'
     | '/saved'
     | '/admin'
@@ -140,6 +150,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/auth'
+    | '/careers'
     | '/saved'
     | '/admin'
     | '/articles/$slug'
@@ -153,6 +164,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/articles'
     | '/auth'
+    | '/careers'
     | '/jobs'
     | '/saved'
     | '/_authenticated/admin'
@@ -168,6 +180,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   ArticlesRoute: typeof ArticlesRouteWithChildren
   AuthRoute: typeof AuthRoute
+  CareersRoute: typeof CareersRoute
   JobsRoute: typeof JobsRouteWithChildren
   SavedRoute: typeof SavedRoute
 }
@@ -207,6 +220,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/careers': {
+      id: '/careers'
+      path: '/careers'
+      fullPath: '/careers'
+      preLoaderRoute: typeof CareersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/jobs': {
@@ -304,6 +324,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   ArticlesRoute: ArticlesRouteWithChildren,
   AuthRoute: AuthRoute,
+  CareersRoute: CareersRoute,
   JobsRoute: JobsRouteWithChildren,
   SavedRoute: SavedRoute,
 }

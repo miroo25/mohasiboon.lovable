@@ -1,4 +1,4 @@
-import { createFileRoute, stripSearchParams, useNavigate } from '@tanstack/react-router';
+import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { fallback, zodValidator } from '@tanstack/zod-adapter';
 import { z } from 'zod';
 import { JobBrowser, PageBand } from '@/components/portal';
@@ -12,7 +12,6 @@ const jobsSearchSchema = z.object({
 
 export const Route = createFileRoute('/jobs/')({
   validateSearch: zodValidator(jobsSearchSchema),
-  search: { middlewares: [stripSearchParams({ location: '', role: '', type: '' })] },
   head: () => pageHead('الفرص الوظيفية', 'اكتشف فرص العمل في المحاسبة والمالية في الرياض وجدة والدمام، مع فلاتر للموقع والمسمى الوظيفي ونوع الوظيفة.'),
   component: Jobs,
 });

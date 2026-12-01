@@ -61,6 +61,8 @@ const decode = (s: string) =>
     .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
     .replace(/\s+/g, ' ').trim();
 
+const CAREER_CATS = ['توظيف', 'إعلانات توظيف', 'وظائف', 'Jobs', 'Hiring', 'أخبار الشركات', 'أخبار شركات', 'Company News'];
+
 type RawPost = {
   ID: number; slug: string; title: string; excerpt: string; content: string; date: string; featured_image: string;
   author?: { name?: string }; categories?: Record<string, { name: string }>;
@@ -78,7 +80,7 @@ function mapPost(p: RawPost): WpPost {
     date: p.date,
     image: p.featured_image ?? '',
     author: p.author?.name ?? 'فريق محاسبون',
-    category: cats[0] ?? 'مقالات',
+    category: cats.find(c => CAREER_CATS.includes(c)) ?? cats[0] ?? 'مقالات',
     minutes: Math.max(1, Math.round(text.split(' ').length / 180)),
     editUrl: `https://wordpress.com/post/mohasiboon.wordpress.com/${p.ID}`,
   };

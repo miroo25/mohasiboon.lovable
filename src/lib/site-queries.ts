@@ -33,8 +33,22 @@ export function useSiteText() {
   return (key: string, fallback = '') => data[key]?.trim() || fallback;
 }
 
+/** WordPress categories that feed the careers page instead of the articles library. */
+export const CAREER_JOB_CATS = ['توظيف', 'إعلانات توظيف', 'وظائف', 'Jobs', 'Hiring'];
+export const CAREER_NEWS_CATS = ['أخبار الشركات', 'أخبار شركات', 'Company News'];
+export type CareerKind = 'job' | 'news';
+export function careerKind(p: WpPost): CareerKind | null {
+  if (CAREER_JOB_CATS.includes(p.category)) return 'job';
+  if (CAREER_NEWS_CATS.includes(p.category)) return 'news';
+  return null;
+}
+export function useCareerPosts() {
+  const { data } = useSuspenseQuery(wpPostsQuery);
+  return data.flatMap(p => { const kind = careerKind(p); return kind ? [{ ...p, kind }] : []; });
+}
+
 /** WordPress articles first, followed by the built-in sample library. */
 export function useAllArticles(): Article[] {
   const { data } = useSuspenseQuery(wpPostsQuery);
-  return [...data.map(wpToArticle), ...articles];
+  return [...data.filter(p => !careerKind(p)).map(wpToArticle), ...articles];
 }

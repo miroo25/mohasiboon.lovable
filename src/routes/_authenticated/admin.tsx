@@ -13,7 +13,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { supabase } from '@/integrations/supabase/client';
 import type { Database } from '@/integrations/supabase/types';
 import { pageHead } from '@/lib/portal-data';
-import { wpPostsQuery } from '@/lib/site-queries';
+import { useCareerPosts, wpPostsQuery } from '@/lib/site-queries';
 
 type JobDbRow = Database['public']['Tables']['jobs']['Row'];
 type Role = 'admin' | 'editor';
@@ -73,11 +73,13 @@ function AdminPage() {
           <TabsList className="mb-5 flex-wrap">
             <TabsTrigger value="jobs">الوظائف</TabsTrigger>
             <TabsTrigger value="articles">المقالات</TabsTrigger>
+            <TabsTrigger value="careers">التوظيف والأخبار</TabsTrigger>
             <TabsTrigger value="content">نصوص الصفحات</TabsTrigger>
             {isAdmin && <TabsTrigger value="team">المشرفون</TabsTrigger>}
           </TabsList>
           <TabsContent value="jobs"><JobsAdmin/></TabsContent>
           <TabsContent value="articles"><ArticlesAdmin/></TabsContent>
+          <TabsContent value="careers"><CareersAdmin/></TabsContent>
           <TabsContent value="content"><ContentAdmin/></TabsContent>
           {isAdmin && <TabsContent value="team"><TeamAdmin selfId={user.id}/></TabsContent>}
         </Tabs>
@@ -338,6 +340,36 @@ function TeamAdmin({ selfId }: { selfId: string }) {
                 {(Object.keys(roleLabels) as ('none' | Role)[]).map(k => <option key={k} value={k}>{roleLabels[k]}</option>)}
               </select>
             )}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ---------------- Careers (WordPress) ---------------- */
+
+function CareersAdmin() {
+  const queryClient = useQueryClient();
+  const { isFetching } = useSuspenseQuery(wpPostsQuery);
+  const posts = useCareerPosts();
+  return (
+    <div className="admin-panel">
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-lg font-semibold">إعلانات التوظيف وأخبار الشركات ({posts.length})</h2>
+        <div className="flex gap-2">
+          <Button variant="outline" disabled={isFetching} onClick={() => queryClient.invalidateQueries({ queryKey: ['wp-posts'] })}><RefreshCw className={isFetching ? 'animate-spin' : ''}/>تحديث</Button>
+          <Button asChild><a href="https://wordpress.com/post/mohasiboon.wordpress.com" target="_blank" rel="noreferrer"><Plus/>منشور جديد في ووردبريس</a></Button>
+        </div>
+      </div>
+      <p className="mb-4 text-xs text-muted-foreground">انشر في ووردبريس واختر التصنيف «توظيف» لإعلانات التوظيف أو «أخبار الشركات» للأخبار، وسيظهر المنشور في صفحة «التوظيف والأخبار» خلال دقيقة تقريبًا.</p>
+      {posts.length === 0 && <p className="py-6 text-center text-sm text-muted-foreground">لا توجد منشورات بهذين التصنيفين بعد.</p>}
+      <div className="divide-y">
+        {posts.map(p => (
+          <div key={p.id} className="flex flex-wrap items-center gap-3 py-3">
+            <div className="min-w-0 flex-1"><p className="font-medium">{p.title}</p><p className="text-xs text-muted-foreground">{p.kind === 'job' ? 'إعلان توظيف' : 'خبر شركة'} · {new Date(p.date).toLocaleDateString('ar-SA')}</p></div>
+            <Button asChild size="sm" variant="ghost"><Link to="/articles/$slug" params={{ slug: `wp-${p.slug}` }}>عرض</Link></Button>
+            <Button asChild size="sm" variant="outline"><a href={p.editUrl} target="_blank" rel="noreferrer"><ExternalLink/>تعديل</a></Button>
           </div>
         ))}
       </div>
